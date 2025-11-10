@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 2025 - Визуализация</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- === ШАПКА === -->
+    <header>
+        <img src="https://i.vimeocdn.com/video/669065538-41fafaad781845ba3a564d44ea530cd5a24597b6f20f3b274b61833f401256d2-d?f=webp" alt="F1 Background" class="header-bg">
+        <div class="header-content">
+            <nav>
+                <button onclick="showSection('races')">Гонки</button>
+                <button onclick="showSection('drivers')">Личный зачёт</button>
+                <button onclick="showSection('constructors')">Кубок конструкторов</button>
+                <button onclick="showSection('broadcasts')">Трансляции</button>
+                <button id="refreshButton" onclick="refreshData()">Обновить данные</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- === СЕКЦИИ === -->
+    <div id="races" class="section">
+        <h2>Расписание гонок</h2>
+        <div id="racesError" class="error" style="display:none;">Ошибка загрузки данных о гонках.</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Этап</th>
+                    <th>Дата</th>
+                    <th>Страна</th>
+                    <th>Трасса</th>
+                    <th>Победитель</th>
+                </tr>
+            </thead>
+            <tbody id="racesTableBody"></tbody>
+        </table>
+    </div>
+
+    <div id="drivers" class="section hidden">
+        <h2>Личный зачёт</h2>
+        <div id="driversError" class="error" style="display:none;">Ошибка загрузки данных о пилотах.</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Позиция</th>
+                    <th>Гонщик</th>
+                    <th>Национальность</th>
+                    <th>Команда</th>
+                    <th>Очки</th>
+                </tr>
+            </thead>
+            <tbody id="driversTableBody"></tbody>
+        </table>
+    </div>
+
+    <div id="constructors" class="section hidden">
+        <h2>Кубок конструкторов</h2>
+        <div id="constructorsError" class="error" style="display:none;">Ошибка загрузки данных о конструкторах.</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Позиция</th>
+                    <th>Команда</th>
+                    <th>Очки</th>
+                </tr>
+            </thead>
+            <tbody id="constructorsTableBody"></tbody>
+        </table>
+    </div>
+
+    <!-- === НОВАЯ СЕКЦИЯ: ТРАНСЛЯЦИИ === -->
+    <div id="broadcasts" class="section hidden">
+    <h2>Трансляции и ссылки</h2>
+
+    <!-- Таблица 1: Основные ссылки -->
+    <table class="links-table">
+        <tbody>
+            <tr>
+                <td class="label-cell">Официальный сайт F1</td>
+                <td class="link-cell"><a href="https://www.formula1.com/" target="_blank">formula1.com</a></td>
+            </tr>
+            <tr>
+                <td class="label-cell">Трансляции на русском</td>
+                <td class="link-cell"><a href="https://rutube.ru/u/versporta/" target="_blank">RUTUBE: Вершина Автоспорта</a></td>
+            </tr>
+            <tr>
+                <td class="label-cell">Telegram-канал</td>
+                <td class="link-cell"><a href="https://t.me/formula_1_news" target="_blank">@formula_1_news</a></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Таблица 2: Команды -->
+    <h3 style="margin-top: 30px;">Официальные сайты команд</h3>
+    <table class="links-table teams-table">
+        <tbody>
+            <tr>
+                <td class="logo-cell"><a href="https://www.mclaren.com/racing/formula-1/" target="_blank"><img src="https://www.formula1.com/content/dam/fom-website/teams/2025/mclaren-logo.png" alt="McLaren" class="team-logo-small"></a></td>
+                <td class="team-name-cell">McLaren</td>
+                <td class="team-link-cell"><a href="https://www.mclaren.com/racing/formula-1/" target="_blank">mclaren.com</a></td>
+            </tr>
+            <tr>
+                <td class="logo-cell"><a href="https://www.ferrari.com/en-EN/formula1" target="_blank"><img src="https://www.formula1.com/content/dam/fom-website/teams/2025/ferrari-logo.png" alt="Ferrari" class="team-logo-small"></a></td>
+                <td class="team-name-cell">Ferrari</td>
+                <td class="team-link-cell"><a href="https://www.ferrari.com/en-EN/formula1" target="_blank">ferrari.com</a></td>
+            </tr>
+            <tr>
+                <td class="logo-cell"><a href="https://www.mercedesamgf1.com/" target="_blank"><img src="https://www.formula1.com/content/dam/fom-website/teams/2025/mercedes-logo.png" alt="Mercedes" class="team-logo-small"></a></td>
+                <td class="team-name-cell">Mercedes</td>
+                <td class="team-link-cell"><a href="https://www.mercedesamgf1.com/" target="_blank">mercedesamgf1.com</a></td>
+            </tr>
+            <tr>
+                <td class="logo-cell"><a href="https://www.redbullracing.com/" target="_blank"><img src="https://www.formula1.com/content/dam/fom-website/teams/2025/red-bull-racing-logo.png" alt="Red Bull" class="team-logo-small"></a></td>
+                <td class="team-name-cell">Red Bull Racing</td>
+                <td class="team-link-cell"><a href="https://www.redbullracing.com/" target="_blank">redbullracing.com</a></td>
+            </tr>
+            <tr>
+                <td class="logo-cell"><a href="https://www.williamsf1.com/" target="_blank"><img src="https://www.formula1.com/content/dam/fom-website/teams/2025/williams-logo.png" alt="Williams" class="team-logo-small"></a></td>
+                <td class="team-name-cell">Williams</td>
+                <td class="team-link-cell"><a href="https://www.williamsf1.com/" target="_blank">williamsf1.com</a></td>
+            </tr>
+            <tr>
+                <td class="logo-cell"><a href="https://www.visacashapprb.com/" target="_blank"><img src="https://www.formula1.com/content/dam/fom-website/teams/2025/racing-bulls-logo.png" alt="Racing Bulls" class="team-logo-small"></a></td>
+                <td class="team-name-cell">Racing Bulls</td>
+                <td class="team-link-cell"><a href="https://www.visacashapprb.com/" target="_blank">visacashapprb.com</a></td>
+            </tr>
+            <tr>
+                <td class="logo-cell"><a href="https://www.astonmartinf1.com/" target="_blank"><img src="https://www.formula1.com/content/dam/fom-website/teams/2025/aston-martin-logo.png" alt="Aston Martin" class="team-logo-small"></a></td>
+                <td class="team-name-cell">Aston Martin</td>
+                <td class="team-link-cell"><a href="https://www.astonmartinf1.com/" target="_blank">astonmartinf1.com</a></td>
+            </tr>
+            <tr>
+                <td class="logo-cell"><a href="https://www.haasf1team.com/" target="_blank"><img src="https://www.formula1.com/content/dam/fom-website/teams/2025/haas-logo.png" alt="Haas" class="team-logo-small"></a></td>
+                <td class="team-name-cell">Haas</td>
+                <td class="team-link-cell"><a href="https://www.haasf1team.com/" target="_blank">haasf1team.com</a></td>
+            </tr>
+            <tr>
+                <td class="logo-cell"><a href="https://www.alpinef1.com/" target="_blank"><img src="https://www.formula1.com/content/dam/fom-website/teams/2025/alpine-logo.png" alt="Alpine" class="team-logo-small"></a></td>
+                <td class="team-name-cell">Alpine</td>
+                <td class="team-link-cell"><a href="https://www.alpinef1.com/" target="_blank">alpinef1.com</a></td>
+            </tr>
+            <tr>
+                <td class="logo-cell"><a href="https://www.sauber-group.com/" target="_blank"><img src="https://www.formula1.com/content/dam/fom-website/teams/2025/kick-sauber-logo.png" alt="Stake" class="team-logo-small"></a></td>
+                <td class="team-name-cell">Kick Sauber</td>
+                <td class="team-link-cell"><a href="https://www.sauber-group.com/" target="_blank">sauber-group.com</a></td>
+            </tr>
+        </tbody>
+    </table>
+	</div>
+
+    <!-- === МОДАЛЬНОЕ ОКНО === -->
+    <div id="raceResultsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal()">×</span>
+            <h2 id="modalTitle">Результаты гонки</h2>
+            <div id="modalError" class="error" style="display:none; color:red;">Ошибка загрузки результатов гонки.</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Позиция</th>
+                        <th>Гонщик</th>
+                        <th>Команда</th>
+                        <th>Очки</th>
+                    </tr>
+                </thead>
+                <tbody id="raceResultsTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- === ФУТЕР === -->
+    <footer>
+    <p>© 2025 F1 Visualization Project</p>
+		<div class="team-logos">
+			<a href="https://www.mclaren.com/racing/formula-1/" target="_blank"><img src="https://www.formula1.com/content/dam/fom-website/teams/2025/mclaren-logo.png" alt="McLaren" title="McLaren"></a>
+			<a href="https://www.ferrari.com/en-EN/formula1" target="_blank"><img src="https://www.formula1.com/content/dam/fom-website/teams/2025/ferrari-logo.png" alt="Ferrari" title="Ferrari"></a>
+			<a href="https://www.mercedesamgf1.com/" target="_blank"><img src="https://www.formula1.com/content/dam/fom-website/teams/2025/mercedes-logo.png" alt="Mercedes" title="Mercedes"></a>
+			<a href="https://www.redbullracing.com/" target="_blank"><img src="https://www.formula1.com/content/dam/fom-website/teams/2025/red-bull-racing-logo.png" alt="Red Bull" title="Red Bull"></a>
+			<a href="https://www.williamsf1.com/" target="_blank"><img src="https://www.formula1.com/content/dam/fom-website/teams/2025/williams-logo.png" alt="Williams" title="Williams"></a>
+			<a href="https://www.visacashapprb.com/" target="_blank"><img src="https://www.formula1.com/content/dam/fom-website/teams/2025/racing-bulls-logo.png" alt="Racing Bulls" title="Racing Bulls"></a>
+			<a href="https://www.astonmartinf1.com/" target="_blank"><img src="https://www.formula1.com/content/dam/fom-website/teams/2025/aston-martin-logo.png" alt="Aston Martin" title="Aston Martin"></a>
+			<a href="https://www.haasf1team.com/" target="_blank"><img src="https://www.formula1.com/content/dam/fom-website/teams/2025/haas-logo.png" alt="Haas" title="Haas"></a>
+			<a href="https://www.alpinef1.com/" target="_blank"><img src="https://www.formula1.com/content/dam/fom-website/teams/2025/alpine-logo.png" alt="Alpine" title="Alpine"></a>
+			<a href="https://www.sauber-group.com/" target="_blank"><img src="https://www.formula1.com/content/dam/fom-website/teams/2025/kick-sauber-logo.png" alt="Stake" title="Stake"></a>
+		</div>
+	</footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

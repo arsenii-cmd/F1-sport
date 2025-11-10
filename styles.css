@@ -1,0 +1,384 @@
+/* === ОСНОВНЫЕ СТИЛИ === */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #fff;
+    background-image: url('https://i.vimeocdn.com/video/669065538-41fafaad781845ba3a564d44ea530cd5a24597b6f20f3b274b61833f401256d2-d?f=webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+    z-index: 0;
+}
+
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* === ШАПКА === */
+header {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    animation: fadeIn 1.2s ease-out;
+}
+
+.header-bg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    filter: brightness(0.8) blur(1px);
+}
+
+.header-content {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+nav button {
+    background: rgba(0, 0, 0, 0.75);
+    color: #fff;
+    border: 3px solid #d00;
+    padding: 16px 32px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.35s ease;
+    border-radius: 12px;
+    min-width: 180px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+nav button:hover {
+    background: #d00;
+    color: #fff;
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 12px 25px rgba(208, 0, 0, 0.6);
+    border-color: #fff;
+}
+
+#refreshButton {
+    background: rgba(160, 0, 0, 0.9);
+    border: 3px solid #fff;
+    color: #fff;
+}
+
+#refreshButton:hover {
+    background: #c00;
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 12px 25px rgba(192, 0, 0, 0.7);
+}
+
+/* === СЕКЦИИ === */
+.section {
+    max-width: 1200px;
+    margin: 25px auto;
+    padding: 25px;
+    background: rgba(0, 0, 0, 0.75);
+    box-shadow: 0 0 15px rgba(208, 0, 0, 0.5);
+    border-radius: 10px;
+    animation: fadeIn 1s ease-in-out;
+    opacity: 0;
+    animation-fill-mode: forwards;
+}
+
+.section.active { opacity: 1; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#racesTableBody tr,
+#driversTableBody tr,
+#constructorsTableBody tr {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+#racesTableBody tr:hover,
+#driversTableBody tr:hover,
+#constructorsTableBody tr:hover {
+    background-color: rgba(208, 0, 0, 0.35);
+    transform: translateY(-3px);
+    box-shadow: 0 3px 8px rgba(208, 0, 0, 0.4);
+}
+
+.hidden { display: none; }
+
+.error {
+    margin-bottom: 12px;
+    color: #ff6b6b;
+    font-weight: bold;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    animation: fadeIn 1s ease-in-out 0.6s backwards;
+}
+
+th, td {
+    border: 1px solid rgba(208, 0, 0, 0.6);
+    padding: 12px;
+    text-align: left;
+    color: #fff;
+}
+
+th {
+    background-color: rgba(208, 0, 0, 0.8);
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+/* === МОДАЛЬНОЕ ОКНО === */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal.active {
+    display: flex;
+    animation: fadeInModal 0.5s ease-in-out;
+}
+
+.modal-content {
+    background-color: rgba(0, 0, 0, 0.92);
+    padding: 25px;
+    border-radius: 12px;
+    max-width: 650px;
+    width: 92%;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+    border: 3px solid #d00;
+    transform: scale(0.75);
+    animation: scaleIn 0.5s ease-in-out forwards;
+}
+
+.close-button {
+    position: absolute;
+    top: 12px; right: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #fff;
+    transition: color 0.3s ease;
+}
+
+.close-button:hover { color: #d00; }
+
+@keyframes fadeInModal { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scaleIn { from { transform: scale(0.75); } to { transform: scale(1); } }
+
+/* === ФУТЕР === */
+footer {
+    text-align: center;
+    padding: 25px 15px;
+    background-color: rgba(208, 0, 0, 0.7);
+    color: #fff;
+    animation: fadeIn 1s ease-in-out;
+    font-size: 14px;
+}
+
+.team-logos {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-top: 14px;
+    padding: 10px 0;
+    justify-items: center;
+}
+
+.team-logos img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    filter: brightness(1.5);
+    background: rgba(255, 255, 255, 0.12);
+    padding: 9px;
+    border-radius: 14px;
+    transition: all 0.35s ease;
+    cursor: pointer;
+}
+
+.team-logos img:hover {
+    transform: scale(1.35) translateY(-6px) rotate(8deg);
+    filter: brightness(1.9) drop-shadow(0 0 14px #d00);
+    background: rgba(208, 0, 0, 0.6);
+}
+
+/* === АДАПТИВ === */
+@media (max-width: 900px) {
+    nav button {
+        padding: 14px 24px;
+        font-size: 16px;
+        min-width: 160px;
+    }
+    .team-logos { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 768px) {
+    header { height: 180px; }
+    nav { gap: 14px; }
+    nav button { padding: 12px 20px; font-size: 15px; min-width: 140px; }
+    .team-logos { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+}
+
+@media (max-width: 480px) {
+    header { height: 160px; }
+    nav { gap: 10px; flex-direction: column; align-items: center; }
+    nav button { padding: 12px 18px; font-size: 14px; min-width: 200px; }
+    .team-logos { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .team-logos img { width: 50px; height: 50px; }
+}
+
+/* === ССЫЛКИ В ТАБЛИЦЕ ТРАНСЛЯЦИЙ === */
+.links-table:not(.teams-table) td {
+    padding: 0;
+    border: 1px solid rgba(208, 0, 0, 0.5);
+    vertical-align: middle;
+    height: 68px;
+    font-size: 16px;
+}
+
+.links-table:not(.teams-table) td.label-cell {
+    background-color: rgba(208, 0, 0, 0.7);
+    font-weight: bold;
+    color: #fff;
+    width: 290px;
+    text-align: center;
+    padding: 8px;
+}
+
+.links-table:not(.teams-table) td.link-cell {
+    padding-left: 16px;
+    background-color: transparent;
+    width: auto;
+}
+
+/* === НИЖНЯЯ ТАБЛИЦА: КОМАНДЫ (оставлено как есть) === */
+.teams-table td.logo-cell {
+    background-color: rgba(208, 0, 0, 0.7);
+    width: 70px;
+    text-align: center;
+    padding: 6px;
+}
+
+.teams-table td.team-name-cell {
+    background-color: rgba(208, 0, 0, 0.7) !important;
+    color: #fff;
+    font-weight: bold;
+    width: 190px; /* ← Вторая линия подвинута вправо */
+    padding: 8px 18px;
+    text-align: left;
+}
+
+.teams-table td.team-link-cell {
+    padding-left: 28px; /* ← Пробел между линией и ссылкой */
+    background-color: transparent;
+    width: auto;
+}
+
+/* === ОБЩИЕ СТИЛИ ДЛЯ ССЫЛОК И ЛОГОТИПОВ === */
+.links-table a {
+    color: #ff8c8c;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.links-table a:hover {
+    color: #fff;
+    text-decoration: underline;
+    transform: translateX(4px);
+    text-shadow: 0 0 8px rgba(255, 140, 140, 0.7);
+}
+
+.team-logo-small {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    filter: brightness(1.4);
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    display: block;
+    margin: 0 auto;
+}
+
+.team-logo-small:hover {
+    transform: scale(1.4);
+    filter: brightness(1.9) drop-shadow(0 0 10px #d00);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Подсветка строки */
+.links-table tr {
+    transition: background-color 0.3s ease;
+}
+
+.links-table tr:hover {
+    background-color: rgba(208, 0, 0, 0.28);
+}
+
+.links-table tr:hover .link-cell,
+.links-table tr:hover .team-link-cell {
+    background-color: rgba(208, 0, 0, 0.15);
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+    .links-table:not(.teams-table) td { height: 58px; }
+    .teams-table td.team-name-cell { width: 150px; }
+    .teams-table td.team-link-cell { padding-left: 20px; }
+    .team-logo-small { width: 36px; height: 36px; }
+}
+
+@media (max-width: 480px) {
+    .links-table:not(.teams-table) td { height: 52px; font-size: 13px; }
+    .teams-table td.team-name-cell { width: 120px; font-size: 13px; }
+    .teams-table td.team-link-cell { padding-left: 16px; }
+    .team-logo-small { width: 32px; height: 32px; }
+}
